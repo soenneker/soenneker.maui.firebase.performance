@@ -49,7 +49,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Maui.Firebase" Version="11.0.221" />
-        <PackageReference Include="Xamarin.Build.Download" Version="0.11.6" PrivateAssets="all" />
+        <PackageReference Include="Xamarin.Build.Download" Version="0.11.7" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
