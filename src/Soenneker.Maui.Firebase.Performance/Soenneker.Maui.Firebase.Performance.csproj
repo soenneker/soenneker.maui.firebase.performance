@@ -49,7 +49,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Maui.Firebase" Version="11.0.228" />
+        <PackageReference Include="Soenneker.Maui.Firebase" Version="11.0.229" />
         <PackageReference Include="Xamarin.Build.Download" Version="0.11.7" PrivateAssets="all" />
     </ItemGroup>
 
