@@ -43,7 +43,8 @@ public sealed class FirebasePerformanceService : IFirebasePerformanceService
 
     public async Task Measure(string traceName, Func<Task> operation)
     {
-        IFirebasePerformanceTrace trace = StartTrace(traceName);
+        using Trace trace = global::Firebase.PerformanceMonitoring.Performance.StartTrace(traceName)
+                      ?? throw new InvalidOperationException($"Firebase could not start the performance trace '{traceName}'.");
 
         try
         {
@@ -51,7 +52,7 @@ public sealed class FirebasePerformanceService : IFirebasePerformanceService
         }
         finally
         {
-            trace.Dispose();
+            trace.Stop();
         }
     }
 

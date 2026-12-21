@@ -43,16 +43,20 @@ public static class FirebasePerformanceServiceRegistrar
     public static FirebaseMauiBuilder EnableFirebasePerformance(this FirebaseMauiBuilder builder, bool collectionEnabled = true)
     {
 #pragma warning disable CA1416 // The referenced Firebase package has malformed platform metadata; this project is platform-targeted.
-        return builder.AddService((firebaseInstance, config) =>
-#pragma warning restore CA1416
-        {
+        return builder.AddService(collectionEnabled
+            ? static (_, _) => SetCollectionEnabled(true)
+            : static (_, _) => SetCollectionEnabled(false));
+    }
+
+    private static void SetCollectionEnabled(bool collectionEnabled)
+    {
 #if ANDROID
-            FirebasePerformance.Instance.PerformanceCollectionEnabled = collectionEnabled;
+        FirebasePerformance.Instance.PerformanceCollectionEnabled = collectionEnabled;
 #endif
 
 #if IOS
-            global::Firebase.PerformanceMonitoring.Performance.SharedInstance.DataCollectionEnabled = collectionEnabled;
+        global::Firebase.PerformanceMonitoring.Performance.SharedInstance.DataCollectionEnabled = collectionEnabled;
 #endif
-        });
     }
+#pragma warning restore CA1416
 }
